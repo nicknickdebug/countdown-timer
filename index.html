@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратный отсчет</title>
+    <style>
+
+        body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background-color: #e3f2fd; 
+}
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #333;
+            min-height: 60px;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        
+        .timeout-btn {
+            background-color: #800020; 
+        }
+        
+        .timeout-btn:hover {
+            background-color: #660019;
+        }
+        
+       
+        .three-btn {
+            background-color: #8A2BE2; 
+        }
+        
+        .three-btn:hover {
+            background-color: #7B1FA2;
+        }
+        
+        
+        .five-btn {
+            background-color: #4CAF50; 
+        }
+        
+        .five-btn:hover {
+            background-color: #45a049;
+        }
+        
+        
+        .ten-btn {
+            background-color: #2196F3;
+        }
+        
+        .ten-btn:hover {
+            background-color: #1976D2;
+        }
+        
+        .reset-btn {
+            background-color: #f44336;
+        }
+        
+        .reset-btn:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <h1>я начинаю отсчет</h1>
+    
+    <div class="countdown" id="countdown">твои пожелания</div>
+    
+    <div class="controls">
+        <button class="timeout-btn" onclick="startCountdown('timeout')">для режима бешеной собаки</button>
+        <button class="three-btn" onclick="startCountdown(3)">от 3</button>
+        <button class="five-btn" onclick="startCountdown(5)">от 5</button>
+        <button class="ten-btn" onclick="startCountdown(10)">от 10</button>
+        <button class="reset-btn" onclick="resetCountdown()">всё хуйня давай по новой</button>
+    </div>
+
+    <script>
+        let countdownInterval;
+        let currentTime;
+        let mode;
+
+        function startCountdown(selectedMode) {
+           
+            clearInterval(countdownInterval);
+            
+            mode = selectedMode;
+            
+            if (mode === 'timeout') {
+                currentTime = 1;
+                updateDisplay(currentTime);
+                countdownInterval = setInterval(() => {
+                    if (currentTime === 1) {
+                        updateDisplay("иди учи уроки школьник");
+                        clearInterval(countdownInterval);
+                    } else {
+                        currentTime--;
+                        updateDisplay(currentTime);
+                    }
+                }, 1000);
+            } else {
+                currentTime = mode;
+                updateDisplay(currentTime);
+                countdownInterval = setInterval(() => {
+                    currentTime--;
+                    updateDisplay(currentTime);
+                    
+                    if (currentTime <= 0) {
+                        clearInterval(countdownInterval);
+                        updateDisplay("маладес не страдай хуйней");
+                    }
+                }, 1000);
+            }
+        }
+
+        function updateDisplay(value) {
+            const countdownElement = document.getElementById('countdown');
+            countdownElement.textContent = value;
+            
+           
+            countdownElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                countdownElement.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function resetCountdown() {
+            clearInterval(countdownInterval);
+            document.getElementById('countdown').textContent = 'ещё раз';
+            currentTime = 0;
+        }
+    </script>
+</body>
+</html>
